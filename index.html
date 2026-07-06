@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Motorsport | Ferrari GT3 · GB3 · GB4 · Ginetta Champions</title>
+<meta name="description" content="Elite Motorsport — 2026 International GT Open championship leaders with the Ferrari 296 GT3 Evo. Reigning GB4 Teams' Champions. GB3, GB4, GT4 European Series and Ginetta programmes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#0C0D0F;        /* page background */
+  --panel:#141619;         /* raised panels */
+  --line:#26292E;          /* hairlines */
+  --steel:#9BA1A8;         /* secondary text */
+  --white:#F4F5F6;
+  --pit-yellow:#FFD400;    /* Ferrari 296 livery yellow */
+  --signal-red:#E8332A;    /* WIN / LIVE markers only */
+  --timing-green:#2FD673;  /* personal best / gains */
+  --timing-purple:#B36BFF; /* fastest / champion */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  background:var(--carbon);
+  color:var(--white);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--pit-yellow);color:#000}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pit-yellow);outline-offset:3px}
+img{max-width:100%;display:block}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ————— image placeholder slots ————— */
+.img-slot{
+  position:relative;background:
+    repeating-linear-gradient(45deg,#17191d 0 14px,#131518 14px 28px);
+  border:1px solid var(--line);
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.img-slot::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 10%,rgba(255,212,0,.05),transparent 60%);
+}
+.img-slot span{
+  position:relative;font-family:'IBM Plex Mono',monospace;font-size:11px;
+  color:var(--steel);padding:10px 12px;letter-spacing:.04em;line-height:1.5;
+  background:rgba(0,0,0,.55);width:100%;
+}
+
+/* ————— real photos ————— */
+.photo{width:100%;height:100%;object-fit:cover;display:block}
+.credit{
+  position:absolute;bottom:0;right:0;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.05em;
+  color:rgba(244,245,246,.55);background:rgba(0,0,0,.5);padding:4px 8px;
+}
+.media-frame{position:relative;overflow:hidden;background:var(--panel)}
+
+/* ————— driver spotlight ————— */
+.spotlight{
+  display:grid;grid-template-columns:.9fr 1.2fr;gap:0;
+  background:var(--panel);border:1px solid var(--pit-yellow);margin-bottom:56px;
+}
+.spotlight .media-frame{min-height:420px}
+.spotlight-copy{padding:44px 46px;display:flex;flex-direction:column;justify-content:center}
+.spotlight-copy .eyebrow{margin-bottom:18px}
+.spotlight-copy h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(26px,3vw,38px);text-transform:uppercase;line-height:1.05;margin-bottom:16px}
+.spotlight-copy p{color:var(--steel);font-size:15px;margin-bottom:22px}
+.spot-chips{display:flex;gap:10px;flex-wrap:wrap}
+.spot-chips span{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;border:1px solid var(--line);padding:7px 12px;color:var(--white);
+}
+.spot-chips span.hot{border-color:var(--pit-yellow);color:var(--pit-yellow)}
+@media(max-width:900px){.spotlight{grid-template-columns:1fr}.spotlight .media-frame{min-height:320px}}
+
+/* ————— top ticker ————— */
+.ticker{
+  background:var(--pit-yellow);color:#000;overflow:hidden;white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  letter-spacing:.06em;padding:7px 0;text-transform:uppercase;
+}
+.ticker-track{display:inline-block;animation:tick 38s linear infinite}
+.ticker-track span{margin-right:56px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ————— nav ————— */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,13,15,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav img.logo{height:34px;width:auto;filter:invert(1) brightness(1.4)}
+.nav-links{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.nav-links a{color:var(--steel);transition:color .15s}
+.nav-links a:hover{color:var(--pit-yellow)}
+.nav-cta{
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--pit-yellow);color:#000;padding:10px 18px;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  transition:filter .15s;
+}
+.nav-cta:hover{filter:brightness(1.1)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ————— hero ————— */
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;min-height:78vh}
+.hero-copy{padding:72px 0 64px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--pit-yellow);margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--pit-yellow)}
+h1{
+  font-family:'Archivo Black',sans-serif;font-weight:400;
+  font-size:clamp(44px,6.2vw,88px);line-height:.96;
+  text-transform:uppercase;letter-spacing:-.01em;
+}
+h1 .yellow{color:var(--pit-yellow)}
+.hero-sub{color:var(--steel);max-width:520px;margin:26px 0 36px;font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:15px 28px;display:inline-block;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  transition:transform .15s,filter .15s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-yellow{background:var(--pit-yellow);color:#000}
+.btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.hero-media{position:relative;border-left:1px solid var(--line)}
+.hero-media .img-slot{position:absolute;inset:0}
+.win-flag{
+  position:absolute;top:28px;left:-1px;z-index:2;
+  background:var(--signal-red);color:#fff;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;padding:9px 18px 9px 22px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-media{min-height:340px;border-left:none;border-top:1px solid var(--line)}
+}
+
+/* ————— stat strip ————— */
+.stats{border-bottom:1px solid var(--line);background:var(--panel)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat b{
+  display:block;font-family:'Archivo Black',sans-serif;font-weight:400;
+  font-size:clamp(30px,3.4vw,46px);color:var(--pit-yellow);line-height:1;
+}
+.stat span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);display:block;margin-top:8px}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:none}}
+
+/* ————— section scaffolding ————— */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px;flex-wrap:wrap}
+h2{
+  font-family:'Archivo Black',sans-serif;font-weight:400;
+  font-size:clamp(30px,3.6vw,50px);text-transform:uppercase;line-height:1;
+}
+.sec-head p{color:var(--steel);max-width:440px;font-size:15px}
+
+/* ————— timing tower (signature) ————— */
+.timing{background:linear-gradient(180deg,var(--carbon),#0F1013)}
+.tower-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tower{background:var(--panel);border:1px solid var(--line)}
+.tower-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;border-bottom:1px solid var(--line);
+}
+.tower-head h3{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.live-dot{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--steel);
+}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--timing-green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.row{
+  display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;
+  padding:13px 20px;border-bottom:1px solid var(--line);
+  font-family:'IBM Plex Mono',monospace;font-size:13px;
+}
+.row:last-child{border-bottom:none}
+.row .pos{
+  background:var(--line);text-align:center;padding:3px 0;font-weight:600;
+}
+.row.elite .pos{background:var(--pit-yellow);color:#000}
+.row.elite{background:rgba(255,212,0,.05)}
+.row .name{font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;letter-spacing:.02em}
+.row .name small{display:block;font-weight:400;font-size:11px;color:var(--steel);letter-spacing:.06em;text-transform:uppercase}
+.row .pts{color:var(--steel)}
+.row .tag{font-size:10px;letter-spacing:.1em;padding:3px 8px;text-transform:uppercase}
+.tag.p1{background:var(--timing-purple);color:#000}
+.tag.win{background:var(--signal-red);color:#fff}
+.tag.up{background:var(--timing-green);color:#000}
+.tower-foot{padding:13px 20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--steel);letter-spacing:.06em}
+@media(max-width:900px){.tower-grid{grid-template-columns:1fr}}
+
+/* ————— programmes ————— */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.prog{background:var(--carbon);padding:34px 28px;position:relative;transition:background .2s}
+.prog:hover{background:var(--panel)}
+.prog::after{
+  content:"";position:absolute;left:0;top:0;height:100%;width:3px;
+  background:var(--pit-yellow);transform:scaleY(0);transform-origin:top;transition:transform .25s;
+}
+.prog:hover::after{transform:scaleY(1)}
+.prog .car{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pit-yellow);margin-bottom:14px;display:block}
+.prog h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1;margin-bottom:12px}
+.prog p{color:var(--steel);font-size:14px}
+@media(max-width:900px){.prog-grid{grid-template-columns:1fr}}
+
+/* ————— drivers ————— */
+.driver-cat{margin-bottom:56px}
+.driver-cat:last-child{margin-bottom:0}
+.cat-label{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--pit-yellow);margin-bottom:20px;
+  display:flex;align-items:center;gap:14px;
+}
+.cat-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.driver-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.driver{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .2s}
+.driver:hover{border-color:var(--pit-yellow)}
+.driver .img-slot{aspect-ratio:4/4.6}
+.driver-info{padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.driver-num{
+  font-family:'Archivo Black',sans-serif;font-size:34px;color:var(--pit-yellow);
+  line-height:1;min-width:56px;
+}
+.driver-info h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:17px;text-transform:uppercase;line-height:1.2}
+.driver-info p{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-top:6px}
+@media(max-width:900px){.driver-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.driver-grid{grid-template-columns:1fr}}
+
+/* ————— honours ————— */
+.honours{background:var(--panel)}
+.hon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.hon{background:var(--panel);padding:26px 24px;display:flex;gap:18px;align-items:baseline}
+.hon b{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:24px;color:var(--pit-yellow);min-width:72px}
+.hon span{font-size:14px;color:var(--steel);line-height:1.45}
+.hon span strong{color:var(--white);font-weight:600}
+@media(max-width:900px){.hon-grid{grid-template-columns:1fr}}
+
+/* ————— news ————— */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.news-card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.news-card:hover{transform:translateY(-4px);border-color:var(--pit-yellow)}
+.news-card .img-slot{aspect-ratio:16/9}
+.news-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.news-meta{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pit-yellow);margin-bottom:12px}
+.news-body h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:18px;text-transform:uppercase;line-height:1.25;margin-bottom:12px}
+.news-body p{color:var(--steel);font-size:14px;flex:1}
+.news-body .read{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+.news-card:hover .read{color:var(--pit-yellow)}
+@media(max-width:900px){.news-grid{grid-template-columns:1fr}}
+
+/* ————— instagram strip ————— */
+.insta-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.insta-strip .img-slot{aspect-ratio:1/1}
+@media(max-width:900px){.insta-strip{grid-template-columns:repeat(2,1fr)}.insta-strip .img-slot:last-child{display:none}}
+
+/* ————— drive CTA ————— */
+.drive{
+  background:
+    linear-gradient(100deg,rgba(12,13,15,.94) 40%,rgba(12,13,15,.6)),
+    repeating-linear-gradient(45deg,#17191d 0 14px,#131518 14px 28px);
+  border-bottom:1px solid var(--line);
+}
+.drive-inner{padding:110px 0;max-width:680px}
+.drive h2{margin-bottom:22px}
+.drive p{color:var(--steel);margin-bottom:36px;font-size:16px}
+
+/* ————— footer ————— */
+footer{padding:60px 0 40px;color:var(--steel);font-size:13px}
+.foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.foot-grid img{height:30px;filter:invert(1) brightness(1.4)}
+.foot-links{display:flex;gap:26px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.foot-links a:hover{color:var(--pit-yellow)}
+.foot-legal{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<!-- ══════════ RESULTS TICKER ══════════ -->
+<div class="ticker" aria-label="Latest results">
+  <div class="ticker-track">
+    <span>🏆 P1 — HUNGARORING · GT OPEN R2 · LEBBON / EMSON · FERRARI 296 GT3 EVO #17</span>
+    <span>GT OPEN — CHAMPIONSHIP LEADERS AFTER HUNGARY</span>
+    <span>GB4 — FRED GREEN #51 LEADS THE DRIVERS' STANDINGS</span>
+    <span>GB4 — DEL GROSSO #5 PODIUM · OULTON PARK R3</span>
+    <span>🏆 GB3 — JACKES TAKES MAIDEN WIN · HUNGARORING R3</span>
+    <span>2025 GB4 TEAMS' CHAMPIONS · BANSAL DRIVERS' CHAMPION</span>
+    <span>🏆 P1 — HUNGARORING · GT OPEN R2 · LEBBON / EMSON · FERRARI 296 GT3 EVO #17</span>
+    <span>GT OPEN — CHAMPIONSHIP LEADERS AFTER HUNGARY</span>
+    <span>GB4 — FRED GREEN #51 LEADS THE DRIVERS' STANDINGS</span>
+    <span>GB4 — DEL GROSSO #5 PODIUM · OULTON PARK R3</span>
+    <span>🏆 GB3 — JACKES TAKES MAIDEN WIN · HUNGARORING R3</span>
+    <span>2025 GB4 TEAMS' CHAMPIONS · BANSAL DRIVERS' CHAMPION</span>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label="Elite Motorsport home">
+      <img class="logo" src="https://cdn.prod.website-files.com/5a51fa1c30cd7400011b1399/5a5805cbbca20f000114c5f3_Elite-Motorsport-Logo.svg" alt="Elite Motorsport">
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#results">Results</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#honours">Honours</a>
+      <a href="#news">News</a>
+    </nav>
+    <a class="nav-cta" href="#drive">Drive with us</a>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">International GT Open · Hungaroring · 5 July 2026</span>
+      <h1>Winners<br>again in<br><span class="yellow">Hungary.</span></h1>
+      <p class="hero-sub">Tom Lebbon and Tom Emson take the #17 Ferrari 296 GT3 Evo to a third sprint win of 2026 — and Elite Motorsport stays top of the championship.</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#news">Race report</a>
+        <a class="btn btn-ghost" href="#drive">2026 &amp; 2027 drives</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <span class="win-flag">P1 · Race 2 · Hungaroring</span>
+      <div class="media-frame" style="position:absolute;inset:0">
+        <img class="photo" src="https://www.dailysportscar.com/wp-content/uploads/2026/07/17-Elite-Motorsport_Entire-Race-Engineering-Ferrari-296-GT3-Evo-Int-GT-Open-2026-Hungaroring-2.jpg" alt="The #17 Elite Motorsport Ferrari 296 GT3 Evo winning at the Hungaroring">
+        <span class="credit">© GT Open — FPO, replace with team-licensed original</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STAT STRIP ══════════ -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>P1</b><span>GT Open standings · 2026</span></div>
+    <div class="stat"><b>10+</b><span>Championship titles since 2017</span></div>
+    <div class="stat"><b>6</b><span>Series contested in 2026</span></div>
+    <div class="stat"><b>2011</b><span>Founded · Norfolk, UK</span></div>
+  </div>
+</div>
+
+<!-- ══════════ TIMING TOWER ══════════ -->
+<section class="timing" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Live standings</h2>
+      <p>The numbers that matter, updated after every round — not a homepage frozen in 2019.</p>
+    </div>
+    <div class="tower-grid">
+
+      <div class="tower">
+        <div class="tower-head">
+          <h3>International GT Open · Pro</h3>
+          <span class="live-dot"><i></i>After Hungaroring</span>
+        </div>
+        <div class="row elite">
+          <span class="pos">1</span>
+          <span class="name">Lebbon / Emson<small>Elite Motorsport · Ferrari 296 GT3 Evo #17</small></span>
+          <span class="tag win">Win R2</span>
+          <span class="pts">Leader</span>
+        </div>
+        <div class="row">
+          <span class="pos">2</span>
+          <span class="name">Mansell / Götz<small>Team Motopark · Mercedes-AMG GT3 Evo</small></span>
+          <span class="tag up">+pts</span>
+          <span class="pts">—</span>
+        </div>
+        <div class="row">
+          <span class="pos">3</span>
+          <span class="name">Kell / Macdonald<small>Greystone GT · McLaren GT3 Evo</small></span>
+          <span></span>
+          <span class="pts">—</span>
+        </div>
+        <div class="tower-foot">Season so far: 3 sprint wins · pole at Hungaroring · overnight engine change → P1. </div>
+      </div>
+
+      <div class="tower">
+        <div class="tower-head">
+          <h3>GB4 Championship · Drivers</h3>
+          <span class="live-dot"><i></i>After Oulton Park</span>
+        </div>
+        <div class="row elite">
+          <span class="pos">1</span>
+          <span class="name">Fred Green<small>Elite Motorsport · #51</small></span>
+          <span class="tag p1">140</span>
+          <span class="pts">Leads</span>
+        </div>
+        <div class="row">
+          <span class="pos">6</span>
+          <span class="name">Matan Achituv<small>Elite Motorsport · #77</small></span>
+          <span></span>
+          <span class="pts">76</span>
+        </div>
+        <div class="row elite">
+          <span class="pos">9</span>
+          <span class="name">Emmilio Valentino Del Grosso<small>Elite Motorsport · #5 · P3 in R3, Oulton Park</small></span>
+          <span class="tag up">Podium</span>
+          <span class="pts">66</span>
+        </div>
+        <div class="tower-foot">Defending Teams' Champions · Bansal / Phelps went 1–2 in the 2025 Drivers' standings.</div>
+      </div>
+
+      <div class="tower">
+        <div class="tower-head">
+          <h3>GB3 Championship · Teams</h3>
+          <span class="live-dot"><i></i>After Hungaroring</span>
+        </div>
+        <div class="row elite">
+          <span class="pos">P1</span>
+          <span class="name">Flynn Jackes<small>Elite Motorsport · #18 · Maiden GB3 win, Hungaroring R3</small></span>
+          <span class="tag win">Win R3</span>
+          <span class="pts">—</span>
+        </div>
+        <div class="row">
+          <span class="pos">5</span>
+          <span class="name">Elite Motorsport<small>Teams' Championship · Jackes / Lee / Kutskov</small></span>
+          <span></span>
+          <span class="pts">192</span>
+        </div>
+        <div class="row">
+          <span class="pos">1</span>
+          <span class="name">N. Bedrin — Drivers' leader<small>VRD Racing · the target for the second half</small></span>
+          <span></span>
+          <span class="pts">222</span>
+        </div>
+        <div class="tower-foot">Jackes: 52 starts, broken leg, 14 kg lost in recovery — then a win. That's an Elite story.</div>
+      </div>
+
+      <div class="tower">
+        <div class="tower-head">
+          <h3>GT4 European Series</h3>
+          <span class="live-dot"><i></i>Season in progress</span>
+        </div>
+        <div class="row elite">
+          <span class="pos">×3</span>
+          <span class="name">McLaren Artura GT4<small>Elite Motorsport with Entire Race Engineering · three-car entry</small></span>
+          <span></span>
+          <span class="pts">2026</span>
+        </div>
+        <div class="row">
+          <span class="pos">🏆</span>
+          <span class="name">2024 Champions<small>Tom Emson · Silver class race winners since debut</small></span>
+          <span class="tag p1">Title</span>
+          <span class="pts">—</span>
+        </div>
+        <div class="tower-foot">Full standings via SRO → gt4europeanseries.com/standings</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROGRAMMES ══════════ -->
+<section id="programmes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>2026 Programmes</h2>
+      <p>A ladder few teams can match: karting graduate to GT3 winner, all inside one awning.</p>
+    </div>
+    <div class="prog-grid">
+      <a class="prog" href="#">
+        <span class="car">Ferrari 296 GT3 Evo</span>
+        <h3>International GT Open</h3>
+        <p>Championship leaders. Lebbon &amp; Emson, back-to-back Hungaroring winners in the Pro class.</p>
+      </a>
+      <a class="prog" href="#">
+        <span class="car">Tatuus MSV GB3</span>
+        <h3>GB3 Championship</h3>
+        <p>Flynn Jackes, Kyuho Lee and Kirill Kutskov fly the flag in the UK's premier junior single-seater series.</p>
+      </a>
+      <a class="prog" href="#">
+        <span class="car">Tatuus MSV GB4-025</span>
+        <h3>GB4 Championship</h3>
+        <p>Defending Teams' Champions. Green leads the standings, with Achituv and Del Grosso in the fight.</p>
+      </a>
+      <a class="prog" href="#">
+        <span class="car">McLaren Artura GT4</span>
+        <h3>GT4 European Series</h3>
+        <p>Race winners and Silver-class front-runners across Europe's toughest GT4 grid.</p>
+      </a>
+      <a class="prog" href="#">
+        <span class="car">Ginetta G56</span>
+        <h3>Ginetta Junior</h3>
+        <p>Where it all starts. Four Drivers' titles and multiple Teams' crowns — the benchmark junior programme.</p>
+      </a>
+      <a class="prog" href="#">
+        <span class="car">Arrive &amp; drive</span>
+        <h3>Testing &amp; Academy</h3>
+        <p>Pre-scholarship Ginetta testing at Blyton Park and tailored test programmes across every category.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DRIVERS ══════════ -->
+<section id="drivers">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>2026 Drivers</h2>
+      <p>Twelve nationalities have raced Elite colours. This is this year's crew.</p>
+    </div>
+
+    <div class="driver-cat">
+      <div class="cat-label">GT Open · Ferrari 296 GT3 Evo</div>
+      <div class="driver-grid">
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — Tom Lebbon, helmet-off portrait beside the yellow 296. Source: team media / IG driver announcement.</span></div>
+          <div class="driver-info"><span class="driver-num">17</span><div><h3>Tom Lebbon</h3><p>GB · 2020 Ginetta Jr Champion · GT Open race winner</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — Tom Emson portrait. Source: team media / IG.</span></div>
+          <div class="driver-info"><span class="driver-num">17</span><div><h3>Tom Emson</h3><p>GB · 2024 GT4 European Series Champion</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — the #17 Ferrari 296 GT3 Evo on track, Hungaroring. Source: this weekend's IG carousel.</span></div>
+          <div class="driver-info"><span class="driver-num">🏆</span><div><h3>The 296 GT3 Evo</h3><p>600 hp V6 twin-turbo · 3 wins in 2026</p></div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="driver-cat">
+      <div class="cat-label">GB4 Championship · Defending Teams' Champions</div>
+
+      <div class="spotlight">
+        <div class="media-frame">
+          <img class="photo" src="https://imagesv1.msv.com/high-res/8f88f5cf-d488-46b0-b639-7ea2c7ad985a/main.jpg" alt="Emmilio Valentino Del Grosso, Elite Motorsport #5">
+          <span class="credit">© MSV / Jakob Ebrey</span>
+        </div>
+        <div class="spotlight-copy">
+          <span class="eyebrow">Driver spotlight · Round 2, Oulton Park</span>
+          <h3>Del Grosso delivers first podium — history in car #5</h3>
+          <p>The first Venezuelan driver in GB4 history charged to third in Race 3 at Oulton Park to break into the championship top ten — in his rookie single-seater season, one year out of Ginettas. Antwerp-based, racing under the Venezuelan flag, and fluent in four languages, the 16-year-old is one of the most-followed stories in this year's record 29-car field.</p>
+          <div class="spot-chips">
+            <span class="hot">P3 · Oulton Park R3</span>
+            <span>🇻🇪 First Venezuelan in GB4</span>
+            <span>4 languages</span>
+            <span>@Emmilio_v</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="driver-grid">
+        <article class="driver">
+          <div class="media-frame" style="aspect-ratio:4/4.6"><img class="photo" src="https://imagesv1.msv.com/high-res/c7928e04-3d2f-4bff-a042-a07012308842/main.png" alt="Emmilio Valentino Del Grosso"><span class="credit">© MSV</span></div>
+          <div class="driver-info"><span class="driver-num">5</span><div><h3>Emmilio Valentino Del Grosso</h3><p>VE · First Venezuelan in GB4 · Oulton Park podium</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="media-frame" style="aspect-ratio:4/4.6"><img class="photo" src="https://imagesv1.msv.com/high-res/bf67676b-3876-4fd7-ab84-506b681c6bab/main.png" alt="Fred Green"><span class="credit">© MSV</span></div>
+          <div class="driver-info"><span class="driver-num">51</span><div><h3>Fred Green</h3><p>GB · Championship leader · Ginetta Jr runner-up '25</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="media-frame" style="aspect-ratio:4/4.6"><img class="photo" src="https://imagesv1.msv.com/high-res/b423cd34-912b-4b48-b38a-f5af5a92cfe0/main.png" alt="Matan Achituv"><span class="credit">© MSV</span></div>
+          <div class="driver-info"><span class="driver-num">77</span><div><h3>Matan Achituv</h3><p>IL · USF Juniors graduate · Top-6 in standings</p></div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="driver-cat">
+      <div class="cat-label">GB3 Championship</div>
+      <div class="driver-grid">
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — Flynn Jackes portrait. Source: GB3 announcement post.</span></div>
+          <div class="driver-info"><span class="driver-num">—</span><div><h3>Flynn Jackes</h3><p>PH · Second season with Elite in GB3</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — Kyuho Lee portrait. Source: Genesis Magma Trajectory / team IG.</span></div>
+          <div class="driver-info"><span class="driver-num">—</span><div><h3>Kyuho Lee</h3><p>KR · Genesis Magma Racing Trajectory Programme</p></div></div>
+        </article>
+        <article class="driver">
+          <div class="img-slot"><span>IMAGE — Kirill Kutskov portrait. Source: team IG announcement.</span></div>
+          <div class="driver-info"><span class="driver-num">—</span><div><h3>Kirill Kutskov</h3><p>GB3 rookie campaign</p></div></div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ HONOURS ══════════ -->
+<section class="honours" id="honours">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Honours</h2>
+      <p>From club-built specials in 2011 to Ferrari GT3 winners — every title on the way up.</p>
+    </div>
+    <div class="hon-grid">
+      <div class="hon"><b>2025</b><span><strong>GB4 Teams' Champions</strong> — Bansal &amp; Phelps 1–2 in the Drivers' standings; first GT Open win (Hungaroring)</span></div>
+      <div class="hon"><b>2024</b><span><strong>GT4 European Series</strong> — Emson crowned Champion; McLaren Artura race winners</span></div>
+      <div class="hon"><b>2022</b><span><strong>Ginetta Junior Teams' Champions</strong> — third teams' crown; GT5 Teams' title three-peat ('20–'22)</span></div>
+      <div class="hon"><b>2021</b><span><strong>Ginetta Supercup</strong> — Adam Smalley Champion; GB3 single-seater debut</span></div>
+      <div class="hon"><b>2020</b><span><strong>Ginetta Junior Drivers' Champion</strong> — Tom Lebbon; fourth GJ drivers' title in a row</span></div>
+      <div class="hon"><b>2017–19</b><span><strong>Ginetta Junior dynasty</strong> — Gamble '17, Smalley '18, Hedley '19; Supercup with King '19</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NEWS ══════════ -->
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Latest</h2>
+      <p>Real news, updated after every race weekend.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="media-frame" style="aspect-ratio:16/9"><img class="photo" src="https://www.dailysportscar.com/wp-content/uploads/2026/07/17-Elite-Motorsport_Entire-Race-Engineering-Ferrari-296-GT3-Evo-Int-GT-Open-2026-Hungaroring-1-350x231.jpg" alt="The #17 Ferrari 296 GT3 Evo at the Hungaroring"><span class="credit">© GT Open</span></div>
+        <div class="news-body">
+          <div class="news-meta">GT Open · 5 July 2026</div>
+          <h3>Red-flag drama, but the win — and the lead — stay yellow</h3>
+          <p>An overnight engine change, pole for Emson, and a wheel-to-wheel fight to the flag: the #17 Ferrari takes its third sprint win of the year at the Hungaroring.</p>
+          <span class="read">Read report →</span>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="media-frame" style="aspect-ratio:16/9"><img class="photo" style="object-position:top" src="https://imagesv1.msv.com/high-res/8f88f5cf-d488-46b0-b639-7ea2c7ad985a/main.jpg" alt="Emmilio Valentino Del Grosso on the GB4 podium weekend"><span class="credit">© MSV / Jakob Ebrey</span></div>
+        <div class="news-body">
+          <div class="news-meta">GB4 · Oulton Park</div>
+          <h3>Green stays top as Del Grosso grabs first GB4 podium</h3>
+          <p>Fred Green converts pole into victory in Race 1, and Emmilio Valentino Del Grosso charges to P3 in Race 3 to move into the championship top ten.</p>
+          <span class="read">Read report →</span>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="img-slot" style="aspect-ratio:16/9"><span>IMAGE — Jackes on the top step, Hungaroring. Source: GB3 / team IG, 5 July.</span></div>
+        <div class="news-body">
+          <div class="news-meta">GB3 · Hungaroring</div>
+          <h3>52 starts, one broken leg, zero excuses: Jackes takes maiden GB3 win</h3>
+          <p>Flynn Jackes controls a chaotic reversed-grid finale through repeated safety cars to take an emotional first GB3 victory — on the same weekend the Ferrari wins in GT Open.</p>
+          <span class="read">Read report →</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INSTAGRAM ══════════ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>@elitemotorsport_</h2>
+      <p>Live from the paddock. Embed the real feed here via Instagram Basic Display / a feed widget.</p>
+    </div>
+    <div class="insta-strip">
+      <div class="img-slot"><span>IG — 🟡🌑 Ferrari 296 reveal post</span></div>
+      <div class="img-slot"><span>IG — Hungaroring win celebration</span></div>
+      <div class="img-slot"><span>IG — GB4 grid walk, Silverstone</span></div>
+      <div class="img-slot"><span>IG — pit-stop practice reel still</span></div>
+      <div class="img-slot"><span>IG — team photo, season launch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DRIVE CTA ══════════ -->
+<div class="drive" id="drive">
+  <div class="wrap drive-inner">
+    <span class="eyebrow">2026 &amp; 2027 seats</span>
+    <h2>Your ladder from karting to GT3 starts here.</h2>
+    <p>Ginetta Junior, GB4, GB3, GT4 European Series and Ferrari GT3 — full arrive-and-drive packages, tailored test programmes and pre-scholarship Ginetta testing at Blyton Park. Testing is available now.</p>
+    <a class="btn btn-yellow" href="mailto:info@elitemotorsport.co.uk">Contact the team</a>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <img src="https://cdn.prod.website-files.com/5a51fa1c30cd7400011b1399/5a5805cbbca20f000114c5f3_Elite-Motorsport-Logo.svg" alt="Elite Motorsport">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#results">Results</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#drivers">Drivers</a>
+        <a href="https://www.instagram.com/elitemotorsport_/">Instagram</a>
+        <a href="https://www.facebook.com/EliteMotorsportEngineering/">Facebook</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Elite Motorsport Ltd · Registered in England &amp; Wales · Company No. 10790645</span>
+      <span>Redesign concept — not the live site</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
